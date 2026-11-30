@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CommonSense Relaciones</title>
+<meta name="description" content="Un CRM nativo de IA para agencias, estudios y creadores: los agentes preparan el trabajo y tú decides.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,ital,wght@8..60,0,400;8..60,0,500;8..60,1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: editorial single column on paper; wide 1312px wrap, numbered modules in a two-column ledger, one dark ink band for the "how it works" diagram. */
+:root {
+  --paper: #F4EFE5;
+  --paper-alt: #EBE4D4;
+  --paper-deep: #DDD3BC;
+  --ink: #1A1612;
+  --ink-85: rgba(26,22,18,.86);
+  --ink-70: rgba(26,22,18,.72);
+  --ink-55: rgba(26,22,18,.55);
+  --ink-20: rgba(26,22,18,.18);
+  --ink-08: rgba(26,22,18,.08);
+  --ochre: #8C6A3D;
+  --ochre-text: #73572F;
+  --ochre-soft: rgba(140,106,61,.14);
+  --band: #1A1612;
+  --band-fg: #F4EFE5;
+  --band-70: rgba(244,239,229,.72);
+  --band-20: rgba(244,239,229,.22);
+  --band-accent: #D9B98A;
+
+  --serif: "Source Serif 4", "Source Serif Pro", Georgia, serif;
+  --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --wrap: 1312px;
+  --pad-x: 64px;
+  --header-h: 72px;
+}
+@media (max-width: 991px) { :root { --pad-x: 24px; --header-h: 60px; } }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #17140F; --paper-alt: #1D1914; --paper-deep: #2A251D;
+    --ink: #EFE8DA; --ink-85: rgba(239,232,218,.88); --ink-70: rgba(239,232,218,.72);
+    --ink-55: rgba(239,232,218,.55); --ink-20: rgba(239,232,218,.2); --ink-08: rgba(239,232,218,.08);
+    --ochre: #C9A46F; --ochre-text: #D9B98A; --ochre-soft: rgba(217,185,138,.14);
+    --band: #0F0D0A; --band-fg: #EFE8DA; --band-70: rgba(239,232,218,.72); --band-20: rgba(239,232,218,.2); --band-accent: #D9B98A;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #17140F; --paper-alt: #1D1914; --paper-deep: #2A251D;
+  --ink: #EFE8DA; --ink-85: rgba(239,232,218,.88); --ink-70: rgba(239,232,218,.72);
+  --ink-55: rgba(239,232,218,.55); --ink-20: rgba(239,232,218,.2); --ink-08: rgba(239,232,218,.08);
+  --ochre: #C9A46F; --ochre-text: #D9B98A; --ochre-soft: rgba(217,185,138,.14);
+  --band: #0F0D0A; --band-fg: #EFE8DA; --band-70: rgba(239,232,218,.72); --band-20: rgba(239,232,218,.2); --band-accent: #D9B98A;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--paper-alt); color: var(--ink); font-family: var(--serif); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 2px solid var(--ochre); outline-offset: 3px; }
+a { color: inherit; }
+
+.wrap { max-width: var(--wrap); margin: 0 auto; padding-left: max(var(--pad-x), env(safe-area-inset-left, 0px)); padding-right: max(var(--pad-x), env(safe-area-inset-right, 0px)); }
+@media (max-width: 420px) { .wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); } }
+
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--ochre-text); }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; text-wrap: balance; margin: 0; }
+
+/* Header */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper-alt); }
+.site-header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: var(--paper-alt); border-bottom: 1px solid var(--ink-20); }
+.site-header .wrap { height: var(--header-h); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.brand { font-family: var(--serif); font-size: 21px; letter-spacing: -.01em; text-decoration: none; display: flex; align-items: baseline; gap: 10px; }
+.brand small { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-55); }
+.nav { display: flex; gap: 28px; font-family: var(--sans); font-size: 14px; }
+.nav a { text-decoration: none; color: var(--ink-70); padding: 6px 0; border-bottom: 1px solid transparent; }
+.nav a:hover, .nav a.is-active { color: var(--ink); border-bottom-color: var(--ink); }
+@media (max-width: 860px) { .nav { display: none; } }
+
+.btn { display: inline-flex; align-items: center; gap: 10px; font-family: var(--sans); font-weight: 500; font-size: 15px; padding: 13px 22px; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); text-decoration: none; cursor: pointer; border-radius: 0; }
+.btn:hover { background: transparent; color: var(--ink); }
+.btn-ghost { background: transparent; color: var(--ink); }
+.btn-ghost:hover { background: var(--ink); color: var(--paper); }
+.btn-sm { padding: 9px 16px; font-size: 14px; }
+
+/* Hero */
+.hero { padding-block: 96px 88px; border-bottom: 1px solid var(--ink-20); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: end; }
+.hero h1 { font-size: clamp(40px, 6.4vw, 84px); line-height: 1.02; letter-spacing: -.025em; margin-top: 22px; }
+.hero h1 em { font-style: italic; color: var(--ochre-text); }
+.standfirst { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.5; color: var(--ink-70); max-width: 52ch; margin: 28px 0 0; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; align-items: center; }
+
+/* Hero specimen: a weekly review card */
+.specimen { background: var(--paper); border: 1px solid var(--ink-20); padding: 26px 26px 22px; font-family: var(--sans); font-size: 14px; }
+.specimen-head { display: flex; justify-content: space-between; gap: 12px; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-55); padding-bottom: 14px; border-bottom: 1px solid var(--ink-20); }
+.specimen ol { list-style: none; margin: 0; padding: 0; }
+.specimen li { display: grid; grid-template-columns: 26px minmax(0,1fr) auto; gap: 12px; align-items: start; padding: 14px 0; border-bottom: 1px solid var(--ink-08); }
+.specimen li:last-child { border-bottom: 0; }
+.dot-num { width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: var(--paper); font: 500 11px/22px var(--mono); text-align: center; }
+.specimen strong { font-weight: 500; display: block; color: var(--ink); }
+.specimen span.why { color: var(--ink-70); font-size: 13px; }
+.tag { font-family: var(--mono); font-size: 11px; color: var(--ochre-text); background: var(--ochre-soft); padding: 3px 7px; white-space: nowrap; }
+.specimen-foot { margin-top: 10px; padding-top: 14px; border-top: 1px solid var(--ink-20); font-family: var(--mono); font-size: 11px; color: var(--ink-55); }
+
+/* Principles */
+.principles { padding-block: 88px; }
+.principles-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 64px; }
+.principles h2 { font-size: clamp(30px, 3.3vw, 44px); line-height: 1.14; letter-spacing: -.012em; margin-top: 18px; }
+.rules { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 0; border-top: 1px solid var(--ink); }
+.rule { padding: 22px 24px 4px 0; }
+.rule + .rule { padding-left: 24px; border-left: 1px solid var(--ink-20); }
+.rule h3 { font-size: 22px; line-height: 1.2; letter-spacing: -.01em; }
+.rule p { margin: 10px 0 0; color: var(--ink-70); font-size: 16px; }
+
+/* Modules */
+.modules { padding-block: 88px 96px; background: var(--paper); border-top: 1px solid var(--ink-20); border-bottom: 1px solid var(--ink-20); }
+.section-head { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 64px; align-items: end; margin-bottom: 56px; }
+.section-head h2 { font-size: clamp(30px, 3.3vw, 44px); line-height: 1.14; letter-spacing: -.012em; margin-top: 18px; }
+.section-head p { margin: 0; color: var(--ink-70); max-width: 60ch; }
+.phase { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 64px; border-top: 1px solid var(--ink); padding-top: 28px; margin-top: 8px; }
+.phase + .phase { margin-top: 56px; }
+.phase-label h3 { font-size: 30px; letter-spacing: -.015em; margin-top: 10px; }
+.phase-label p { color: var(--ink-70); margin: 10px 0 0; font-size: 16px; max-width: 34ch; }
+.mod-list { display: grid; gap: 0; }
+.mod { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 20px; padding: 0 0 30px; }
+.mod + .mod { padding-top: 30px; border-top: 1px solid var(--ink-20); }
+.mod-num { font-family: var(--mono); font-size: 13px; color: var(--ochre-text); padding-top: 6px; }
+.mod h4 { font-family: var(--serif); font-weight: 400; font-size: 26px; line-height: 1.2; letter-spacing: -.012em; margin: 0; text-wrap: balance; }
+.mod p { margin: 10px 0 0; color: var(--ink-85); max-width: 62ch; }
+.sample { margin-top: 16px; font-family: var(--mono); font-size: 12.5px; line-height: 1.6; color: var(--ink-70); background: var(--paper-alt); border-left: 2px solid var(--ochre); padding: 12px 16px; overflow-x: auto; }
+.sample b { font-weight: 500; color: var(--ink); }
+
+/* How it works (ink band) */
+.how { background: var(--band); color: var(--band-fg); padding-block: 96px; }
+.how .eyebrow { color: var(--band-accent); }
+.how h2 { font-size: clamp(30px, 3.4vw, 46px); line-height: 1.16; letter-spacing: -.012em; margin-top: 18px; max-width: 24ch; color: var(--band-fg); }
+.how-lead { color: var(--band-70); max-width: 60ch; margin: 20px 0 0; }
+.diagram { margin-top: 56px; overflow-x: auto; }
+.diagram svg { display: block; width: 100%; min-width: 760px; height: auto; }
+.diagram .box { fill: none; stroke: var(--band-20); stroke-width: 1; }
+.diagram .box-strong { fill: none; stroke: var(--band-fg); stroke-width: 1; }
+.diagram .human { fill: var(--band-accent); }
+.diagram .t-label { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; fill: var(--band-accent); }
+.diagram .t-title { font-family: var(--serif); font-size: 22px; fill: var(--band-fg); }
+.diagram .t-human { font-family: var(--serif); font-size: 22px; fill: var(--band); }
+.diagram .t-body { font-family: var(--sans); font-size: 13px; fill: var(--band-70); }
+.diagram .t-body-h { font-family: var(--sans); font-size: 13px; fill: var(--band); }
+.diagram .arrow { stroke: var(--band-fg); stroke-width: 1; fill: none; }
+.diagram .arrow-head { fill: var(--band-fg); }
+.diagram .dash { stroke: var(--band-accent); stroke-dasharray: 4 5; stroke-width: 1; fill: none; }
+.diagram .t-note { font-family: var(--mono); font-size: 11px; fill: var(--band-accent); }
+
+/* Control */
+.control { padding-block: 96px; }
+.control-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); border-top: 1px solid var(--ink); }
+.ctl { padding: 24px 24px 0 0; }
+.ctl + .ctl { padding-left: 24px; border-left: 1px solid var(--ink-20); }
+.ctl .eyebrow { color: var(--ink-55); }
+.ctl h3 { font-size: 21px; line-height: 1.25; margin-top: 10px; letter-spacing: -.008em; }
+.ctl p { margin: 10px 0 0; color: var(--ink-70); font-size: 15.5px; }
+
+/* Audience */
+.audience { padding-block: 0 96px; }
+.aud-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 24px; }
+.aud { background: var(--paper); border: 1px solid var(--ink-20); padding: 28px; display: flex; flex-direction: column; gap: 12px; }
+.aud h3 { font-size: 26px; letter-spacing: -.012em; }
+.aud p { margin: 0; color: var(--ink-70); font-size: 16px; }
+.aud ul { margin: 6px 0 0; padding: 0; list-style: none; font-family: var(--sans); font-size: 14px; color: var(--ink-85); }
+.aud li { padding: 8px 0; border-top: 1px solid var(--ink-08); }
+
+/* Close */
+.close { border-top: 1px solid var(--ink-20); padding-block: 104px 96px; text-align: left; }
+.close-line { font-size: clamp(34px, 5vw, 64px); line-height: 1.08; letter-spacing: -.02em; max-width: 18ch; }
+.close-line em { color: var(--ochre-text); }
+.close .hero-actions { margin-top: 40px; }
+
+footer { border-top: 1px solid var(--ink-20); padding-block: 28px; font-family: var(--sans); font-size: 13px; color: var(--ink-55); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+@media (max-width: 991px) {
+  .hero { padding-block: 64px 56px; }
+  .hero-grid, .principles-grid, .section-head, .phase { grid-template-columns: minmax(0,1fr); gap: 32px; }
+  .rules { grid-template-columns: minmax(0,1fr); }
+  .rule, .rule + .rule { padding: 20px 0; border-left: 0; }
+  .rule + .rule { border-top: 1px solid var(--ink-20); }
+  .control-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .ctl:nth-child(3) { padding-left: 0; border-left: 0; }
+  .ctl:nth-child(n+3) { margin-top: 24px; }
+  .aud-grid { grid-template-columns: minmax(0,1fr); }
+  .principles, .modules, .how, .control { padding-block: 64px; }
+  .audience { padding-block: 0 64px; }
+}
+@media (max-width: 560px) {
+  .control-grid { grid-template-columns: minmax(0,1fr); }
+  .ctl, .ctl + .ctl { padding: 20px 0; border-left: 0; margin-top: 0; }
+  .ctl + .ctl { border-top: 1px solid var(--ink-20); }
+  .mod { grid-template-columns: minmax(0,1fr); gap: 6px; }
+  .brand small { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top">CommonSense <small>Relaciones</small></a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#principios">Principios</a>
+      <a href="#funciones">Funciones</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#control">Control</a>
+      <a href="#para-quien">Para quién</a>
+    </nav>
+    <a class="btn btn-sm" href="https://calendar.app.google/wTofAcuRLxqmDG9J8" target="_blank" rel="noopener">Solicitar demo</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Un CRM nativo de IA desde el primer día · para agencias, estudios y creadores</p>
+        <h1>Tus relaciones, atendidas. <em>Tú decides.</em></h1>
+        <p class="standfirst">Un CRM que lee tu correo, recuerda lo que cada cliente te contó y te avisa antes de que una relación se enfríe. Los agentes preparan el trabajo. Tú revisas, envías y llamas.</p>
+        <div class="hero-actions">
+          <a class="btn" href="https://calendar.app.google/wTofAcuRLxqmDG9J8" target="_blank" rel="noopener">Solicitar demo</a>
+          <a class="btn btn-ghost" href="#funciones">Ver funciones</a>
+        </div>
+      </div>
+      <aside class="specimen" aria-label="Ejemplo de revisión semanal">
+        <div class="specimen-head"><span>Revisión semanal</span><span>Lunes · 7 propuestas</span></div>
+        <ol>
+          <li><span class="dot-num">1</span><span><strong>Laura Méndez · Nórdika</strong><span class="why">Te mandó el briefing de primavera hace 6 días. Sin respuesta.</span></span><span class="tag">borrador listo</span></li>
+          <li><span class="dot-num">2</span><span><strong>Café Ribera</strong><span class="why">94 días sin hablar. La campaña de verano acabó en julio.</span></span><span class="tag">llamada jueves</span></li>
+          <li><span class="dot-num">3</span><span><strong>Sergio Lago · creador</strong><span class="why">Nuevo contacto en el correo. Ficha creada.</span></span><span class="tag">revisar</span></li>
+        </ol>
+        <p class="specimen-foot">Nada se envía sin tu visto bueno.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="principles" id="principios">
+    <div class="wrap principles-grid">
+      <div>
+        <p class="eyebrow">Principios</p>
+        <h2>Los agentes preparan. La persona decide.</h2>
+      </div>
+      <div class="rules">
+        <div class="rule">
+          <h3>Solo borradores</h3>
+          <p>Los correos quedan en tu bandeja de borradores. Ninguno sale sin que lo leas y le des a enviar.</p>
+        </div>
+        <div class="rule">
+          <h3>Nada inventado</h3>
+          <p>Solo se registra lo que ha ocurrido. Cada dato del perfil indica de dónde sale y en qué fecha.</p>
+        </div>
+        <div class="rule">
+          <h3>Tu voz, no la de una plantilla</h3>
+          <p>Los borradores aprenden de cómo escribes y de las correcciones que haces.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="modules" id="funciones">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Funciones</p>
+          <h2>Todo el ciclo de una relación, en ocho piezas.</h2>
+        </div>
+        <p>Ordenadas como se trabaja: primero se recoge lo que pasa, luego se prepara cada conversación y, con el tiempo, se entiende qué hace crecer la cartera.</p>
+      </div>
+
+      <div class="phase">
+        <div class="phase-label">
+          <p class="eyebrow">Fase 1</p>
+          <h3>Recordar</h3>
+          <p>Lo que pasa en el correo y en las llamadas queda escrito, sin que nadie tenga que rellenar fichas.</p>
+        </div>
+        <div class="mod-list">
+          <article class="mod">
+            <span class="mod-num">01</span>
+            <div>
+              <h4>Sincronización con el correo</h4>
+              <p>Cada conversación con alguien de fuera queda registrada con un resumen breve. Si la persona no existe en el CRM, se crea. La primera vez escribe su historia: cómo llegó, qué se habló y qué quedó pendiente.</p>
+              <div class="sample"><b>+12 conversaciones</b> desde ayer · <b>2 marcas nuevas</b> · 1 historia escrita</div>
+            </div>
+          </article>
+          <article class="mod">
+            <span class="mod-num">02</span>
+            <div>
+              <h4>Perfil vivo de cada contacto</h4>
+              <p>Lo que la persona ha contado, un hecho por línea: objetivos, lanzamientos, cambios en su equipo, formatos que le interesan. Si algo deja de ser cierto se marca como obsoleto y queda el rastro, en lugar de borrarlo.</p>
+              <div class="sample">lanzamiento · <b>marzo</b> · correo 03/10 &nbsp;|&nbsp; equipo · <b>nueva directora de marketing</b> · llamada 14/11 &nbsp;|&nbsp; interés · <b>vídeo corto</b></div>
+            </div>
+          </article>
+          <article class="mod">
+            <span class="mod-num">03</span>
+            <div>
+              <h4>Después de la llamada</h4>
+              <p>Cuentas en dos frases cómo fue. El agente lo registra, añade al perfil lo nuevo, propone la siguiente acción y deja escrito el correo de seguimiento.</p>
+              <div class="sample">«Quieren más vídeo corto y cerrar presupuesto en enero» → <b>nota</b> + <b>hecho</b> + <b>acción 12/01</b> + <b>borrador</b></div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-label">
+          <p class="eyebrow">Fase 2</p>
+          <h3>Atender</h3>
+          <p>Quién necesita una llamada, quién espera respuesta y qué decir en cada reunión.</p>
+        </div>
+        <div class="mod-list">
+          <article class="mod">
+            <span class="mod-num">04</span>
+            <div>
+              <h4>Guardián semanal</h4>
+              <p>Cada semana revisa la cartera: quién lleva tiempo sin contacto, quién escribió y no tuvo respuesta, qué clientes dan señales de alejarse. Propone llamadas en tu agenda y deja los borradores listos.</p>
+              <div class="sample"><b>7 propuestas</b> · 3 sin respuesta · 2 cuentas por renovar · 2 campañas que acaban este mes</div>
+            </div>
+          </article>
+          <article class="mod">
+            <span class="mod-num">05</span>
+            <div>
+              <h4>Ficha antes de cada reunión</h4>
+              <p>Mira tu calendario y prepara una página por reunión: quién es cada asistente, cómo ha ido la relación, qué quedó abierto y qué conviene preguntar. Todo dato sale del CRM.</p>
+              <div class="sample">Jueves 10:00 · <b>Laura Méndez</b> · Nórdika · cliente desde 2023 · última campaña: lanzamiento de otoño · abierto: plan de contenidos 2027</div>
+            </div>
+          </article>
+          <article class="mod">
+            <span class="mod-num">06</span>
+            <div>
+              <h4>Portada del día</h4>
+              <p>Una página que siempre está al día: contactos por fase, agenda de la semana, quién espera respuesta y las últimas notas. La abres por la mañana y sabes por dónde empezar.</p>
+              <div class="sample">Hoy · <b>2 llamadas</b> · <b>4 respuestas pendientes</b> · 18 marcas activas · 9 propuestas abiertas</div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-label">
+          <p class="eyebrow">Fase 3</p>
+          <h3>Crecer</h3>
+          <p>Usar la red que ya tienes y saber qué la hace crecer.</p>
+        </div>
+        <div class="mod-list">
+          <article class="mod">
+            <span class="mod-num">07</span>
+            <div>
+              <h4>Rutas de presentación</h4>
+              <p>Dime a quién quieres llegar y te dice quién de tu red te puede presentar, ordenado por la fuerza de cada camino. Después redacta la petición a quien hace de puente.</p>
+              <div class="sample">Para llegar a <b>Bodegas Arce</b>: Ana R. (fotógrafa, trabaja con su equipo cada mes) → <b>ruta fuerte</b> · Pere S. (ex director creativo de su agencia) → ruta media</div>
+            </div>
+          </article>
+          <article class="mod">
+            <span class="mod-num">08</span>
+            <div>
+              <h4>De dónde vienen tus clientes</h4>
+              <p>Quién te presenta más clientes, por qué canal llegan y qué perfiles se quedan. Cada viernes, un resumen de la semana: qué se movió, qué se quedó parado y qué toca la próxima.</p>
+              <div class="sample">Últimos 12 meses · <b>41 %</b> por recomendación · <b>27 %</b> festivales y eventos · 18 % Instagram y LinkedIn · mejor presentadora: Ana R. (6)</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="how" id="como-funciona">
+    <div class="wrap">
+      <p class="eyebrow">Cómo funciona</p>
+      <h2>Tu correo y tu calendario entran. Salen borradores y fichas para ti.</h2>
+      <p class="how-lead">Los agentes no tocan la base de datos por su cuenta: usan un conjunto cerrado de herramientas, cada una con un permiso concreto. Lo que escriben lo ves antes de que salga.</p>
+      <div class="diagram" role="img" aria-label="Diagrama: correo y calendario alimentan el CRM; los agentes leen el CRM y preparan borradores y fichas; la persona revisa y decide, y lo que decide vuelve al CRM.">
+        <svg viewBox="0 0 1180 300" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="arrow-head" d="M0,0 L10,5 L0,10 z"/></marker>
+          </defs>
+          <!-- Sources -->
+          <rect class="box" x="1" y="40" width="200" height="180"/>
+          <text class="t-label" x="22" y="70">FUENTES</text>
+          <text class="t-title" x="22" y="108">Correo</text>
+          <text class="t-title" x="22" y="140">Calendario</text>
+          <text class="t-body" x="22" y="178">Tu plataforma de</text>
+          <text class="t-body" x="22" y="196">clientes, si la hay</text>
+
+          <path class="arrow" d="M202,130 L268,130" marker-end="url(#ah)"/>
+
+          <!-- CRM -->
+          <rect class="box-strong" x="270" y="40" width="240" height="180"/>
+          <text class="t-label" x="292" y="70">CRM</text>
+          <text class="t-title" x="292" y="108">Contactos</text>
+          <text class="t-title" x="292" y="140">Interacciones</text>
+          <text class="t-title" x="292" y="172">Perfil</text>
+          <text class="t-body" x="292" y="200">cada dato con fuente y fecha</text>
+
+          <path class="arrow" d="M511,130 L578,130" marker-end="url(#ah)"/>
+
+          <!-- Agents -->
+          <rect class="box" x="580" y="40" width="250" height="180"/>
+          <text class="t-label" x="602" y="70">AGENTES</text>
+          <text class="t-body" x="602" y="102">Sincronización</text>
+          <text class="t-body" x="602" y="124">Guardián semanal</text>
+          <text class="t-body" x="602" y="146">Cuenta: reuniones y seguimiento</text>
+          <text class="t-body" x="602" y="168">Rutas de presentación</text>
+          <text class="t-body" x="602" y="190">Origen de clientes</text>
+
+          <path class="arrow" d="M831,130 L898,130" marker-end="url(#ah)"/>
+
+          <!-- Human -->
+          <rect class="human" x="900" y="40" width="278" height="180"/>
+          <text class="t-label" x="922" y="70" style="fill: var(--band)">TÚ</text>
+          <text class="t-human" x="922" y="108">Revisas</text>
+          <text class="t-human" x="922" y="140">Envías y llamas</text>
+          <text class="t-body-h" x="922" y="178">borradores, fichas,</text>
+          <text class="t-body-h" x="922" y="196">agenda propuesta</text>
+
+          <!-- Feedback loop -->
+          <path class="dash" d="M1039,222 L1039,270 L390,270 L390,224" marker-end="url(#ah)"/>
+          <text class="t-note" x="560" y="290">lo que confirmas vuelve al CRM</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="control" id="control">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Seguridad y control</p>
+          <h2>Pensado para datos que no se pueden perder ni filtrar.</h2>
+        </div>
+        <p>Si trabajas con información sensible de tus clientes, el CRM tiene que ponértelo fácil para cumplir, no al revés.</p>
+      </div>
+      <div class="control-grid">
+        <div class="ctl">
+          <p class="eyebrow">Acceso</p>
+          <h3>Herramientas cerradas</h3>
+          <p>Los agentes solo pueden hacer lo que cada herramienta permite, con un usuario de base de datos que ve únicamente su parte.</p>
+        </div>
+        <div class="ctl">
+          <p class="eyebrow">Datos</p>
+          <h3>Lo mínimo necesario</h3>
+          <p>No se guardan documentos de identidad, cuentas bancarias, salud, religión ni política. Solo notas comerciales.</p>
+        </div>
+        <div class="ctl">
+          <p class="eyebrow">Confirmación</p>
+          <h3>Tú apruebas lo importante</h3>
+          <p>Registrar una llamada, cambiar un estado o reasignar un cliente pide tu confirmación.</p>
+        </div>
+        <div class="ctl">
+          <p class="eyebrow">Trazabilidad</p>
+          <h3>Nada se borra</h3>
+          <p>Lo que deja de ser cierto se marca como obsoleto. Siempre puedes ver qué se sabía y cuándo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="audience" id="para-quien">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Para quién</p>
+          <h2>Para negocios donde cada cliente tiene nombre.</h2>
+        </div>
+        <p>Funciona mejor con carteras de decenas o pocos cientos de marcas, donde una llamada a tiempo salva una cuenta.</p>
+      </div>
+      <div class="aud-grid">
+        <div class="aud">
+          <h3>Agencias de marketing</h3>
+          <p>Cuentas que se renuevan cada año y dependen de la relación con el equipo de marca.</p>
+          <ul><li>Avisos antes de que una cuenta no renueve</li><li>Ficha antes de cada reunión de seguimiento</li></ul>
+        </div>
+        <div class="aud">
+          <h3>Productoras y estudios de contenido</h3>
+          <p>Proyectos que llegan por recomendación y equipos que trabajan con muchos colaboradores.</p>
+          <ul><li>Rutas de presentación a nuevas marcas</li><li>De dónde viene cada proyecto</li></ul>
+        </div>
+        <div class="aud">
+          <h3>Creadores y agencias de talento</h3>
+          <p>Muchas marcas, poco tiempo y conversaciones repartidas por el correo.</p>
+          <ul><li>Registro automático desde el correo</li><li>Portada diaria y resumen del viernes</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="close">
+    <div class="wrap">
+      <p class="eyebrow">Un CRM nativo de IA desde el primer día</p>
+      <p class="close-line" style="font-family: var(--serif); margin: 18px 0 0;">Las relaciones se cuidan con tiempo. <em>Nosotros te lo devolvemos.</em></p>
+      <div class="hero-actions">
+        <a class="btn" href="https://calendar.app.google/wTofAcuRLxqmDG9J8" target="_blank" rel="noopener">Solicitar demo</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>CommonSense · Relaciones</span>
+    <span>Los nombres y cifras de los ejemplos son ficticios</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Highlight the section in view.
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+  if (!('IntersectionObserver' in window)) return;
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      links.forEach(function (a) { a.classList.toggle('is-active', a.getAttribute('href') === '#' + e.target.id); });
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  links.forEach(function (a) { var s = document.querySelector(a.getAttribute('href')); if (s) obs.observe(s); });
+})();
+</script>
+</body>
+</html>
